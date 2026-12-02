@@ -1088,14 +1088,18 @@
   // nativement classé dans la même catégorie. Les règles de travaux, elles,
   // ne sont pas stockées : elles sont recalculées par usage (TRAVAUX_REGLES).
   const CORRECTION_TEXTS = {
+    // Taux : art. D. 561-12-7 du Code de l'environnement, 40 % pour les
+    // entreprises de moins de 20 salariés depuis le décret n° 2023-338 du
+    // 4 mai 2023 (20 % auparavant). Mêmes textes que ELIGIBILITE_A_JOUR dans
+    // scripts/export_geojson.py : à modifier ensemble.
     eligibiliteHabitation:
-      "Éligible - habitation : Fonds Barnier (FPRNM) à 80% des travaux de " +
-      "prévention prescrits par le PPRi, plafond 36 000 €/bien, sous réserve " +
-      "d'un bien existant avant l'approbation du PPRi (18/04/2016).",
+      "Éligible - habitation : Fonds Barnier (FPRNM) à 80 % des travaux prescrits par le PPRi, " +
+      "dans la limite de 36 000 € par bien et de 10 % de la valeur vénale, " +
+      "sous réserve d'un bien existant avant le 18/04/2016.",
     eligibiliteActivite:
-      "Potentiellement éligible - activité : Fonds Barnier (FPRNM) à 20% des " +
-      "travaux prescrits par le PPRi si moins de 20 salariés (à vérifier), " +
-      "sous réserve d'un bien existant avant l'approbation du PPRi.",
+      "Potentiellement éligible - activité : Fonds Barnier (FPRNM) à 40 % des travaux prescrits par le PPRi " +
+      "(taux relevé de 20 % à 40 % en mai 2023), dans la limite de 10 % de la valeur vénale, " +
+      "si moins de 20 salariés (à vérifier), sous réserve d'un bien existant avant le 18/04/2016.",
     eligibiliteIndeterminee: "Non déterminé - typologie non éligible en l'état ou à qualifier sur site.",
   };
 

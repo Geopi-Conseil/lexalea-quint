@@ -135,6 +135,22 @@ def restore(s):
     s = re.sub(r"(\d) m2\b", r"\1 m²", s)
     return s
 
+# Textes d'éligibilité au Fonds Barnier, remplacés à l'export : la couche
+# QGIS peut encore contenir d'anciens taux. Taux en vigueur : art. D. 561-12-7
+# du Code de l'environnement, 40 % pour les entreprises de moins de 20
+# salariés depuis le décret n° 2023-338 du 4 mai 2023 (20 % auparavant).
+# Mêmes textes que CORRECTION_TEXTS dans src/js/app.js : à modifier ensemble.
+ELIGIBILITE_A_JOUR = (
+    ("Éligible - habitation",
+     "Éligible - habitation : Fonds Barnier (FPRNM) à 80 % des travaux prescrits par le PPRi, "
+     "dans la limite de 36 000 € par bien et de 10 % de la valeur vénale, "
+     "sous réserve d'un bien existant avant le 18/04/2016."),
+    ("Potentiellement éligible - activité",
+     "Potentiellement éligible - activité : Fonds Barnier (FPRNM) à 40 % des travaux prescrits par le PPRi "
+     "(taux relevé de 20 % à 40 % en mai 2023), dans la limite de 10 % de la valeur vénale, "
+     "si moins de 20 salariés (à vérifier), sous réserve d'un bien existant avant le 18/04/2016."),
+)
+
 TEXT_FIELDS = (
     "zoneLabel", "regime", "diagnostic", "zoneRefuge", "refugeCategorie",
     "eligibiliteFprnm", "hauteurEauNote", "coteReferenceMethode",
@@ -223,6 +239,11 @@ def export_bati():
         for k in TEXT_FIELDS:
             if k in props:
                 props[k] = restore(props[k])
+        elig = props.get("eligibiliteFprnm")
+        if elig:
+            for debut, texte in ELIGIBILITE_A_JOUR:
+                if elig.startswith(debut):
+                    props["eligibiliteFprnm"] = texte
         feats_zone.append({"type": "Feature", "geometry": geom, "properties": props})
 
     write_geojson(os.path.join(OUTPUT_DIR, "batiments_ppri.geojson"), feats_zone)

@@ -118,10 +118,12 @@ Estimation indicative basée sur la typologie d'occupation déduite de
 `typologie` (BD TOPO ou BDNB, voir §10) :
 
 - **Habitation** (maison individuelle ou logement collectif) → éligible à
-  80 %, plafond 36 000 €/bien ;
-- **Activité économique de moins de 20 salariés** → éligible à 20 % (taux à
-  vérifier au cas par cas, l'effectif n'étant pas connu depuis les données
-  géographiques) ;
+  80 %, plafond 36 000 €/bien et 10 % de la valeur vénale ;
+- **Activité économique de moins de 20 salariés** → éligible à 40 % (taux
+  relevé de 20 % à 40 % par le décret n° 2023-338 du 4 mai 2023, qui modifie
+  l'article D. 561-12-7 du Code de l'environnement), dans la limite de 10 %
+  de la valeur vénale. L'effectif n'étant pas connu depuis les données
+  géographiques, le taux est à vérifier au cas par cas ;
 - **Typologie indéterminée** → non déterminé, à qualifier sur site.
 
 Dans tous les cas, l'éligibilité réelle suppose un bien existant avant la
